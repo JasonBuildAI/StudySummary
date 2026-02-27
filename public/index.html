@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习日志</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>学习日志</h1>
+            <p class="subtitle">日日精进，积水成渊</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>记录今日</h2>
+                <form id="studyForm">
+                    <div class="form-group">
+                        <label for="date">日期</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studyTime">学习时长（小时）</label>
+                        <input type="number" id="studyTime" step="0.5" min="0" placeholder="例如：3.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="content">今日所学</label>
+                        <textarea id="content" rows="4" placeholder="今天学习了什么新知识..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="selfCriticism">今日不足</label>
+                        <textarea id="selfCriticism" rows="3" placeholder="有哪些需要改进的地方..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="personalProgress">今日收获</label>
+                        <textarea id="personalProgress" rows="3" placeholder="取得了哪些进步与成长..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">保存记录</button>
+                    <button type="button" id="clearBtn" class="btn-secondary">清空</button>
+                </form>
+            </div>
+
+            <div class="records-section">
+                <h2>历史记录</h2>
+                <div class="total-stats">
+                    <span class="label">累计学习</span>
+                    <span class="value" id="totalHours">0 小时</span>
+                </div>
+                <div id="recordsList" class="records-list">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>编辑记录</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label for="editDate">日期</label>
+                    <input type="date" id="editDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudyTime">学习时长（小时）</label>
+                    <input type="number" id="editStudyTime" step="0.5" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="editContent">今日所学</label>
+                    <textarea id="editContent" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editSelfCriticism">今日不足</label>
+                    <textarea id="editSelfCriticism" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editPersonalProgress">今日收获</label>
+                    <textarea id="editPersonalProgress" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">更新</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
